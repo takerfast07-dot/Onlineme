@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091f3a">
+<title>Trust Society | Member Banking Portal</title>
+<style>
+:root{
+  --navy:#091f3a;--navy-2:#12365e;--navy-3:#1b4b7e;--blue:#1565a8;--blue-soft:#e8f2fc;
+  --gold:#d7a23c;--gold-bright:#f1cf82;--gold-soft:#fbf3e2;
+  --ink:#152536;--muted:#64768a;--line:#e2e8f0;--bg:#f2f5f9;--white:#ffffff;
+  --green:#157a55;--green-soft:#e7f6f0;--amber:#9c6b19;--amber-soft:#fdf4e1;
+  --red:#b84242;--red-soft:#fdeeed;
+  --shadow:0 12px 32px rgba(9,31,58,.06);--shadow-lg:0 24px 60px rgba(9,31,58,.14);
+  --radius:16px;--radius-sm:10px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7ab5e6;outline-offset:2px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:11px}
+.money{font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+.topbar{height:36px;background:#061529;color:#bdd0e2;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:11px;letter-spacing:.03em}
+.topbar .secure{display:flex;align-items:center;gap:8px}
+.pulse{width:7px;height:7px;background:#3dd296;border-radius:50%;box-shadow:0 0 0 4px rgba(61,210,150,.18);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+.header{height:74px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:30;border-bottom:3px solid var(--gold);box-shadow:0 8px 24px rgba(6,21,41,.18)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:850;letter-spacing:.04em}
+.brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:950;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.brandname{font-size:15px;line-height:1.1}
+.brandname small{display:block;color:#b4c6d8;font-size:9px;letter-spacing:.18em;margin-top:4px;font-weight:700}
+.header-right{display:flex;align-items:center;gap:10px}
+.header-user{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid rgba(255,255,255,.18)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.header-user strong{display:block;font-size:12px;line-height:1.2}
+.header-user small{display:block;color:#b4c6d8;font-size:10px}
+.iconbtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+.iconbtn:hover{background:rgba(255,255,255,.16)}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bright)}
+
+.auth-wrap{min-height:calc(100vh - 36px);display:grid;place-items:center;padding:32px 16px;background:radial-gradient(circle at 85% 12%,rgba(21,101,168,.11),transparent 42%),radial-gradient(circle at 15% 88%,rgba(215,162,60,.11),transparent 40%),linear-gradient(155deg,#f6f8fb,#e9eff6)}
+.authbox{width:min(460px,100%);background:var(--white);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.authbox:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--blue))}
+.auth-brand{display:flex;justify-content:center;margin-bottom:22px}
+.authbox h1{font-size:24px;color:var(--navy);margin:4px 0 6px;letter-spacing:-.025em}
+.authbox p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.authlinks{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 16px}
+.textbtn{border:0;background:none;color:var(--blue);font-size:11px;font-weight:800;padding:4px 0}
+.textbtn:hover{text-decoration:underline}
+.authfoot{text-align:center;color:#8495a7;font-size:10px;margin-top:22px;line-height:1.5}
+
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);max-width:1600px;margin:0 auto;min-height:calc(100vh - 110px)}
+.sidebar{background:var(--white);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:74px;height:calc(100vh - 74px);overflow:auto;display:flex;flex-direction:column}
+.side-label{font-size:9.5px;font-weight:900;letter-spacing:.15em;color:#8e9eae;padding:14px 12px 6px;text-transform:uppercase}
+.navbtn{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#485b6f;padding:10px 12px;border-radius:10px;text-align:left;font-size:12.5px;font-weight:700;margin:2px 0;transition:all .14s}
+.navbtn .ico{width:20px;height:20px;display:grid;place-items:center;color:#6c8094;flex:none}
+.navbtn:hover{background:#f3f7fb;color:var(--navy)}
+.navbtn.active{background:var(--blue-soft);color:var(--blue);box-shadow:inset 3px 0 var(--gold)}
+.navbtn.active .ico{color:var(--blue)}
+.sidebar-bottom{margin-top:auto;padding:14px;border-radius:13px;background:#f5f8fb;border:1px solid #e7edf3}
+.sidebar-bottom strong{display:block;font-size:11.5px;color:var(--navy)}
+.sidebar-bottom p{font-size:10.5px;color:var(--muted);margin:5px 0 10px;line-height:1.45}
+
+.main{min-width:0;padding:28px 32px 48px;max-width:1320px;width:100%;margin:0 auto}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#99742a;font-weight:900}
+.pagehead h1{margin:3px 0 3px;color:var(--navy);font-size:26px;letter-spacing:-.03em}
+.pagehead p{margin:0;color:var(--muted);font-size:12.5px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{border:0;border-radius:var(--radius-sm);padding:10px 15px;background:var(--blue);color:#fff;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 12px rgba(21,101,168,.16);transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);box-shadow:0 4px 14px rgba(215,162,60,.28)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.soft{background:var(--blue-soft);color:var(--blue);box-shadow:none}
+.btn.outline{background:#fff;border:1px solid var(--line);color:#3a4e63;box-shadow:none}
+.btn.outline:hover{background:#f8fafc}
+.btn.danger{background:var(--red-soft);color:var(--red);box-shadow:none}
+.btn.small{padding:7px 11px;font-size:11px;border-radius:8px}
+.btn.block{width:100%}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1.42fr 1fr}
+.g2-equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.section{margin-top:20px}
+
+.balance-card{background:linear-gradient(130deg,var(--navy) 0%,var(--navy-2) 58%,var(--navy-3) 100%);color:#fff;border:0;position:relative;overflow:hidden;padding:24px 26px;min-height:196px;display:flex;flex-direction:column;justify-content:space-between}
+.balance-card:before,.balance-card:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.1);border-radius:50%;pointer-events:none}
+.balance-card:before{width:250px;height:250px;right:-70px;top:-120px}
+.balance-card:after{width:190px;height:190px;right:10px;top:-85px;border-color:rgba(241,207,130,.14)}
+.balance-card .label{font-size:11px;color:#c2d4e6;font-weight:700;letter-spacing:.02em}
+.balance-big{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:6px 0 4px}
+.balance-card .sub{font-size:11px;color:#b8cbe0}
+.card-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
+
+.statcard{padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:750}
+.stat-value{font-size:22px;font-weight:850;color:var(--navy);letter-spacing:-.03em;margin:8px 0 2px}
+.trend{font-size:10.5px;color:var(--green);font-weight:800}
+
+.mini-bars{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:10px;padding-top:6px;border-top:1px dashed #e6edf4}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--blue),#5aa3dc);min-height:6px;transition:height .25s}
+.bar-fill.gold{background:linear-gradient(180deg,var(--gold),#ecc876)}
+.bar-lbl{font-size:9px;color:#8293a6;font-weight:700}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-head h2{font-size:14.5px;color:var(--navy);margin:0;letter-spacing:-.01em}
+.linkbtn{border:0;background:none;color:var(--blue);font-weight:800;font-size:11.5px;padding:4px 6px;border-radius:6px}
+.linkbtn:hover{background:var(--blue-soft)}
+
+.account-card{padding:18px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.account-card:hover{transform:translateY(-2px)}
+.account-card:after{content:"";position:absolute;right:-36px;bottom:-62px;width:124px;height:124px;border:1px solid rgba(21,101,168,.11);border-radius:50%;pointer-events:none}
+.account-type{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:850}
+.account-num{font-size:11px;color:#8899ab;margin-top:2px}
+.account-balance{font-size:22px;font-weight:850;color:var(--navy);margin:14px 0 2px;letter-spacing:-.03em}
+.account-meta{font-size:10.5px;color:var(--muted)}
+.account-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;position:relative;z-index:1}
+
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:850;border-radius:999px;padding:4px 9px;background:var(--green-soft);color:var(--green)}
+.chip.gold{background:var(--gold-soft);color:var(--amber)}
+.chip.red{background:var(--red-soft);color:var(--red)}
+.chip.neutral{background:#eef3f8;color:#4a5e73}
+
+.activity-list{display:flex;flex-direction:column}
+.activity{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #edf2f7}
+.activity:last-child{border-bottom:0;padding-bottom:0}
+.activity-icon{width:38px;height:38px;border-radius:11px;background:#eef5fb;color:var(--blue);display:grid;place-items:center;flex:none;font-weight:800}
+.activity-icon.in{background:var(--green-soft);color:var(--green)}
+.activity-info{flex:1;min-width:0}
+.activity-info strong{display:block;font-size:12px;color:#1d3044;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-info small{font-size:10.5px;color:var(--muted)}
+.activity-amount{text-align:right;font-size:12px;font-weight:850;white-space:nowrap}
+.positive{color:var(--green)}
+.negative{color:#1f3144}
+
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick{border:1px solid var(--line);background:var(--white);border-radius:13px;padding:15px 10px;text-align:center;color:var(--navy);font-size:11px;font-weight:800;transition:all .15s}
+.quick:hover{background:#f6f9fc;border-color:#c6d9eb;transform:translateY(-2px)}
+.quick .qico{display:grid;place-items:center;margin:0 auto 8px;width:38px;height:38px;border-radius:11px;background:var(--blue-soft);color:var(--blue)}
+
+.notice{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;background:#f3f8fc;border:1px solid #dfecf7;border-radius:12px;color:#475f77;font-size:11.5px;line-height:1.5}
+.notice strong{color:var(--navy)}
+.notice.warn{background:var(--amber-soft);border-color:#f0d8a8;color:#744d0f}
+.notice.ok{background:var(--green-soft);border-color:#b7e5d2;color:#0e593d}
+.notice.err{background:var(--red-soft);border-color:#f3c4c2;color:#8a2c2c}
+
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.field{margin:0 0 14px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#5c6f82;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d5dfe9;background:#fff;border-radius:var(--radius-sm);padding:11px 13px;color:var(--ink);font-size:13px;outline:none;transition:border-color .14s,box-shadow .14s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#5a9bd1;box-shadow:0 0 0 3px rgba(21,101,168,.12)}
+.field .hint{font-size:10.5px;color:#7e90a3;margin-top:5px}
+
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{text-align:left;padding:11px 14px;background:#f7f9fc;color:#6c7e91;font-size:9.5px;font-weight:850;text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-top:1px solid #edf2f7;font-size:11.5px;vertical-align:middle}
+tbody tr:hover{background:#fafcfe}
+.status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:9.5px;font-weight:850;background:var(--green-soft);color:var(--green)}
+.status.pending{background:var(--amber-soft);color:var(--amber)}
+.status.failed,.status.declined,.status.reversed{background:var(--red-soft);color:var(--red)}
+
+.searchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.searchrow input,.searchrow select{border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;background:#fff;color:var(--ink);font-size:12px}
+.searchrow input{flex:1;min-width:200px}
+
+.credit-card{min-height:206px;border-radius:18px;padding:22px 24px;color:#fff;background:linear-gradient(130deg,var(--navy) 0%,#184c7d 62%,#22659e 100%);position:relative;overflow:hidden;box-shadow:0 16px 30px rgba(9,31,58,.2);display:flex;flex-direction:column;justify-content:space-between}
+.credit-card.frozen{filter:grayscale(.55);opacity:.88}
+.credit-card:after{content:"";position:absolute;right:-35px;top:-90px;width:230px;height:230px;border:1px solid rgba(255,255,255,.16);border-radius:50%;pointer-events:none}
+.cc-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.14em;font-weight:900}
+.cc-chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#e5d6b1,#b79958);margin:14px 0 10px}
+.cc-number{font-size:17px;letter-spacing:.16em;font-weight:700}
+.cc-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em}
+.cc-bottom strong{display:block;font-size:11.5px;letter-spacing:.04em;margin-top:2px}
+
+.goal-item{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfd}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progress-track{height:8px;background:#e8eef5;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:999px;transition:width .25s}
+
+.profile-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #edf2f7;font-size:12px}
+.profile-row:last-child{border-bottom:0}
+.profile-row span{color:var(--muted)}
+.empty{text-align:center;padding:34px;color:var(--muted);font-size:12px}
+.footer{text-align:center;color:#8999aa;font-size:10.5px;padding:24px 12px 32px}
+
+.modalback{position:fixed;inset:0;background:rgba(6,21,41,.55);backdrop-filter:blur(2px);z-index:70;display:grid;place-items:center;padding:18px}
+.modal{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;width:min(480px,100%);box-shadow:var(--shadow-lg);max-height:90vh;overflow:auto}
+.modal h2{font-size:18px;color:var(--navy);margin:0 0 8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;right:22px;bottom:22px;z-index:90;background:var(--navy);color:#fff;border-left:4px solid var(--gold);padding:13px 17px;border-radius:11px;box-shadow:0 12px 32px rgba(6,21,41,.25);font-size:12px;max-width:380px}
+
+/* Profile photo */
+.photo-wrap{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.photo-preview{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:28px;overflow:hidden;border:3px solid var(--line);flex:none}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-actions{display:flex;flex-direction:column;gap:8px}
+
+/* Floating chat */
+.fab-chat{position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);box-shadow:0 12px 28px rgba(215,162,60,.45);display:grid;place-items:center;font-size:24px;transition:transform .15s,box-shadow .15s}
+.fab-chat:hover{transform:scale(1.06);box-shadow:0 16px 36px rgba(215,162,60,.55)}
+.fab-chat .badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+#bankView:not(.hidden) .fab-chat{display:grid}
+.fab-chat{display:none}
+
+/* Advanced Chat page with Blue Verification Badge */
+.chat-shell{display:grid;grid-template-rows:auto auto 1fr auto auto;height:min(660px,74vh);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.chat-header{padding:14px 18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-agent{display:flex;align-items:center;gap:12px}
+.chat-agent-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:13px;position:relative;flex:none}
+.chat-agent-avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#3dd296;border:2px solid var(--navy)}
+.chat-agent strong{font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chat-agent small{display:block;color:#b4c6d8;font-size:11px;margin-top:2px}
+.verified-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#1d9bf0;color:#fff;flex:none;vertical-align:middle}
+.verified-badge svg{width:11px;height:11px}
+.chat-profile-bar{background:#f3f8fc;border-bottom:1px solid #dfecf7;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#475f77}
+.chat-quick-replies{display:flex;gap:6px;padding:8px 14px;background:#fff;border-top:1px solid var(--line);overflow-x:auto}
+.chat-quick-btn{border:1px solid var(--line);background:#f7f9fc;color:var(--navy);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.chat-quick-btn:hover{background:var(--blue-soft);border-color:#b8d7f0;color:var(--blue)}
+.chat-body{overflow:auto;padding:16px;background:#f7f9fc;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.45}
+.bubble.member{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bubble.admin{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.bubble .sender{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;margin-bottom:3px}
+.bubble.member .sender{color:#d8ecff}
+.bubble.admin .sender{color:var(--navy)}
+.bubble .meta{font-size:10px;opacity:.75;margin-top:4px}
+.chat-compose{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:#fff;align-items:flex-end}
+.chat-compose textarea{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;max-height:100px;resize:none}
+.chat-compose button{flex:none}
+
+/* Transfer Flow & Status Screen */
+.tx-steps{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tx-step{flex:1;min-width:140px;padding:10px 12px;border-radius:10px;background:#eef3f8;color:#64768a;font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tx-step.active{background:var(--blue-soft);color:var(--blue);border:1px solid #b9d7f0}
+.tx-step.done{background:var(--green-soft);color:var(--green)}
+.pin-input{letter-spacing:.45em;font-size:22px;text-align:center;font-weight:800}
+.recipient-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:11.5px;font-weight:700;color:var(--navy);cursor:pointer;transition:all .14s}
+.recipient-pill:hover{border-color:var(--blue);background:var(--blue-soft)}
+.status-hero{text-align:center;padding:28px 18px}
+.status-circle{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:32px;font-weight:900}
+.status-circle.pending{background:var(--amber-soft);color:var(--amber);border:3px solid #f0d8a8}
+.status-circle.approved,.status-circle.completed{background:var(--green-soft);color:var(--green);border:3px solid #b7e5d2}
+.status-circle.declined,.status-circle.reversed{background:var(--red-soft);color:var(--red);border:3px solid #f3c4c2}
+.receipt-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fafcfe;margin:16px 0;text-align:left}
+
+.mobile-nav{display:none}
+@media(max-width:1080px){
+  .layout{grid-template-columns:212px minmax(0,1fr)}
+  .main{padding:24px 20px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .topbar{padding:0 15px}
+  .header{height:66px;padding:0 15px}
+  .brandmark{width:36px;height:36px}
+  .brandname{font-size:13.5px}
+  .header-user .usercopy{display:none}
+  .layout{display:block}
+  .sidebar{display:none}
+  .main{padding:20px 14px 92px}
+  .pagehead h1{font-size:23px}
+  .g3,.g2,.g2-equal,.g4{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .balance-big{font-size:30px}
+  .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(9,31,58,.08)}
+  .mobile-nav button{border:0;background:none;color:#6c7e91;font-size:9.5px;font-weight:800;display:grid;gap:3px;justify-items:center;padding:4px 6px;border-radius:8px}
+  .mobile-nav button.active{color:var(--blue);background:var(--blue-soft)}
+  .formgrid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .header-right .iconbtn.notif-btn{display:none}
+  .fab-chat{bottom:80px;right:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span>TRUST SOCIETY · MEMBER FINANCIAL SERVICES</span>
+    <span class="secure"><i class="pulse"></i> TLS 1.3 · Real-Time Banking Session</span>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#top" id="brandHome" aria-label="Trust Society home">
+      <span class="brandmark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7"/><path d="M5 10v9"/><path d="M10 10v9"/><path d="M14 10v9"/><path d="M19 10v9"/><path d="M2 21h20"/></svg>
+      </span>
+      <span class="brandname">TRUST SOCIETY<small>MEMBER BANKING</small></span>
+    </a>
+    <div class="header-right" id="headerRight"></div>
+  </header>
+
+  <!-- Authentication -->
+  <section id="authView" class="auth-wrap">
+    <div class="authbox">
+      <div class="auth-brand">
+        <div class="brand">
+          <span class="brandmark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7"/><path d="M5 10v9"/><path d="M10 10v9"/><path d="M14 10v9"/><path d="M19 10v9"/><path d="M2 21h20"/></svg>
+          </span>
+          <span class="brandname" style="color:var(--navy)">TRUST SOCIETY<small style="color:#7e90a3">MEMBER BANKING</small></span>
+        </div>
+      </div>
+
+      <div id="authLogin">
+        <div class="eyebrow">Member access</div>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage accounts, real-time transfers, cards, and live support.</p>
+        <div class="notice" style="margin-bottom:14px">Sign in with your registered member credentials or open a new membership profile below.</div>
+        <form id="loginForm">
+          <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required></div>
+          <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+          <div class="authlinks">
+            <label class="tiny muted"><input type="checkbox" id="rememberMe"> Remember this device</label>
+            <button class="textbtn" type="button" data-auth="forgot">Forgot password?</button>
+          </div>
+          <button class="btn gold block" type="submit">Sign in securely</button>
+        </form>
+        <p style="text-align:center;margin-top:16px">New to Trust Society? <button class="textbtn" type="button" data-auth="signup">Become a member</button></p>
+      </div>
+
+      <div id="authSignup" class="hidden">
+        <div class="eyebrow">Membership application</div>
+        <h1>Become a member</h1>
+        <p>Open your Trust Society member profile and configure your transfer PIN.</p>
+        <form id="signupForm">
+          <div class="field"><label for="regName">Full legal name</label><input id="regName" autocomplete="name" required placeholder="As shown on valid ID"></div>
+          <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="regPhone">Mobile number</label><input id="regPhone" type="tel" autocomplete="tel" required placeholder="+1 800 000 0000"></div>
+          <div class="field"><label for="regPin">4-digit payment PIN</label><input id="regPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="Create 4-digit PIN (e.g. 1234)"></div>
+          <div class="field"><label for="regPassword">Create password</label><input id="regPassword" type="password" minlength="10" autocomplete="new-password" required placeholder="At least 10 characters"></div>
+          <div class="field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" minlength="10" autocomplete="new-password" required placeholder="Repeat password"></div>
+          <label class="tiny muted"><input type="checkbox" id="agreeTerms" required> I agree to the member terms and privacy notice.</label>
+          <button class="btn gold block" type="submit" style="margin-top:16px">Create membership</button>
+        </form>
+        <p style="text-align:center;margin-top:14px"><button class="textbtn" data-auth="login" type="button">Already a member? Sign in</button></p>
+      </div>
+
+      <div id="authForgot" class="hidden">
+        <div class="eyebrow">Account recovery</div>
+        <h1>Reset your password</h1>
+        <p>Enter your registered email address to receive account recovery instructions.</p>
+        <form id="forgotForm">
+          <div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <button class="btn gold block" type="submit">Send reset instructions</button>
+        </form>
+        <p style="text-align:center;margin-top:14px"><button class="textbtn" data-auth="login" type="button">Back to sign in</button></p>
+      </div>
+
+      <div class="authfoot">Protected member access · Never share passwords, payment PINs, or one-time codes.<br>Trust Society Digital Banking</div>
+    </div>
+  </section>
+
+  <!-- Banking workspace -->
+  <section id="bankView" class="hidden">
+    <div class="layout">
+      <aside class="sidebar" aria-label="Member navigation">
+        <div class="side-label">Member banking</div>
+        <button class="navbtn active" data-page="overview"><span class="ico">⌂</span>Overview</button>
+        <button class="navbtn" data-page="accounts"><span class="ico">▣</span>My accounts</button>
+        <button class="navbtn" data-page="transfers"><span class="ico">⇄</span>Transfers</button>
+        <button class="navbtn" data-page="cards"><span class="ico">▤</span>Cards</button>
+        <button class="navbtn" data-page="payments"><span class="ico">↗</span>Bill payments</button>
+        <button class="navbtn" data-page="deposits"><span class="ico">＋</span>Deposit &amp; save</button>
+        <div class="side-label">Manage</div>
+        <button class="navbtn" data-page="activity"><span class="ico">◷</span>Transactions</button>
+        <button class="navbtn" data-page="statements"><span class="ico">▧</span>Statements</button>
+        <button class="navbtn" data-page="profile"><span class="ico">♙</span>Profile &amp; security</button>
+        <button class="navbtn" data-page="support"><span class="ico">♡</span>Live support</button>
+        <div class="sidebar-bottom">
+          <strong>Member care desk</strong>
+          <p>Chat live with verified operations officers. Real-time updates sync instantly.</p>
+          <button class="btn soft small block" data-page="support">Open live chat</button>
+        </div>
+      </aside>
+
+      <main class="main" id="mainContent"></main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" data-page="overview"><span>⌂</span>Home</button>
+      <button data-page="accounts"><span>▣</span>Accounts</button>
+      <button data-page="transfers"><span>⇄</span>Transfer</button>
+      <button data-page="activity"><span>◷</span>Activity</button>
+      <button data-page="profile"><span>♙</span>Profile</button>
+    </nav>
+
+    <button class="fab-chat" id="fabChat" type="button" title="Live support chat" aria-label="Open live support">
+      💬
+      <span class="badge hidden" id="chatBadge">0</span>
+    </button>
+  </section>
+
+  <div class="footer" id="appFooter">Trust Society · Member-first digital banking</div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+const TS_STORE = 'trustSociety.workspace.v2';
+const CONFIG = { CURRENCY: 'USD', LOCALE: 'en-US' };
+const REVIEW_THRESHOLD = 5000;
+
+const VERIFIED_BADGE_SVG = `<span class="verified-badge" title="Verified Trust Society Member Support" aria-label="Verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+
+const money = n => new Intl.NumberFormat(CONFIG.LOCALE, { style: 'currency', currency: CONFIG.CURRENCY, maximumFractionDigits: 2 }).format(Number(n) || 0);
+const fmtDate = s => {
+  const d = new Date(s + (String(s).length === 10 ? 'T00:00:00' : ''));
+  return Number.isNaN(d.getTime()) ? String(s) : d.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+const $ = s => document.querySelector(s);
+const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tsRead = () => { try { return JSON.parse(localStorage.getItem(TS_STORE) || '{}'); } catch (_) { return {}; } };
+const tsWrite = o => {
+  localStorage.setItem(TS_STORE, JSON.stringify(o));
+  try { window.dispatchEvent(new CustomEvent('ts:store-updated')); } catch (_) {}
+};
+const tsId = p => p + '-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+const tsNow = () => new Date().toISOString();
+
+const state = {
+  member: { name: '', email: '', phone: '', memberId: '', tier: 'Membership pending', address: '', dob: '', photo: '', pin: '1234' },
+  accounts: [],
+  goals: [],
+  transactions: [],
+  cards: [],
+  recipients: [],
+  weeklyFlow: [
+    { day: 'Mon', inVal: 0, outVal: 0 },
+    { day: 'Tue', inVal: 0, outVal: 0 },
+    { day: 'Wed', inVal: 0, outVal: 0 },
+    { day: 'Thu', inVal: 0, outVal: 0 },
+    { day: 'Fri', inVal: 0, outVal: 0 }
+  ],
+  page: 'overview',
+  balanceVisible: true,
+  search: '',
+  txFilter: 'all',
+  activeCardId: '',
+  chatThreadId: null,
+  transferDraft: null,
+  activeTransferId: null
+};
+
+function toast(msg) {
+  const root = $('#toastRoot');
+  root.innerHTML = `<div class="toast" role="status">${escapeHtml(msg)}</div>`;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { root.innerHTML = ''; }, 3800);
+}
+
+function initials(name) {
+  return String(name || 'TS').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || 'TS';
+}
+
+const totalBalance = () => state.accounts.reduce((sum, a) => sum + Number(a.balance || 0), 0);
+const getAccount = id => state.accounts.find(a => a.id === id);
+const masked = n => state.balanceVisible ? money(n) : '••••••••';
+
+function avatarHtml(sizeClass = '') {
+  if (state.member.photo) {
+    return `<div class="avatar ${sizeClass}"><img src="${state.member.photo}" alt="Profile"></div>`;
+  }
+  return `<div class="avatar ${sizeClass}">${initials(state.member.name)}</div>`;
+}
+
+function authScreen(which) {
+  ['Login', 'Signup', 'Forgot'].forEach(x => {
+    $('#auth' + x).classList.toggle('hidden', x.toLowerCase() !== which);
+  });
+}
+
+function persistMember() {
+  const d = tsRead();
+  d.members = d.members || [];
+  let m = d.members.find(x => x.email === state.member.email);
+  if (!m) {
+    m = {
+      id: state.member.memberId,
+      name: state.member.name,
+      email: state.member.email,
+      phone: state.member.phone || '',
+      address: state.member.address || '',
+      dob: state.member.dob || '',
+      photo: state.member.photo || '',
+      pin: state.member.pin || '1234',
+      status: 'Active',
+      kyc: state.member.tier === 'Verified Member' ? 'Verified' : 'Pending',
+      createdAt: tsNow(),
+      accounts: state.accounts,
+      transactions: state.transactions,
+      goals: state.goals,
+      cards: state.cards,
+      recipients: state.recipients
+    };
+    d.members.push(m);
+  } else {
+    m.name = state.member.name;
+    m.phone = state.member.phone;
+    m.address = state.member.address || '';
+    m.dob = state.member.dob || '';
+    m.photo = state.member.photo || '';
+    m.pin = state.member.pin || m.pin || '1234';
+    m.accounts = state.accounts;
+    m.transactions = state.transactions;
+    m.goals = state.goals;
+    m.cards = state.cards;
+    m.recipients = state.recipients;
+    m.kyc = state.member.tier === 'Verified Member' ? 'Verified' : (m.kyc || 'Pending');
+  }
+  tsWrite(d);
+}
+
+function syncFromStore() {
+  const d = tsRead();
+  const m = (d.members || []).find(x => x.email === state.member.email);
+  if (!m) return;
+  state.member.name = m.name;
+  state.member.phone = m.phone || '';
+  state.member.address = m.address || '';
+  state.member.dob = m.dob || '';
+  state.member.photo = m.photo || '';
+  state.member.pin = m.pin || '1234';
+  state.member.memberId = m.id;
+  state.member.tier = m.kyc === 'Verified' ? 'Verified Member' : 'Membership pending';
+  state.accounts = m.accounts || state.accounts;
+  state.transactions = m.transactions || state.transactions;
+  state.goals = m.goals || state.goals;
+  state.cards = m.cards || state.cards;
+  state.recipients = m.recipients || [];
+  if (state.cards.length && !state.activeCardId) state.activeCardId = state.cards[0].id;
+}
+
+function showBank() {
+  $('#authView').classList.add('hidden');
+  $('#bankView').classList.remove('hidden');
+  $('#headerRight').innerHTML = `
+    <button class="iconbtn notif-btn" id="notifyBtn" type="button" aria-label="Notifications">
+      <span>Alerts</span><i class="notif-dot"></i>
+    </button>
+    <div class="header-user">
+      ${avatarHtml()}
+      <div class="usercopy">
+        <strong>${escapeHtml(state.member.name)}</strong>
+        <small>${escapeHtml(state.member.tier)} · ${escapeHtml(state.member.memberId)}</small>
+      </div>
+    </div>
+    <button class="iconbtn" id="logoutBtn" type="button">Sign out</button>
+  `;
+  $('#logoutBtn').onclick = logout;
+  $('#notifyBtn').onclick = () => toast('Security alerts clear. All systems operational.');
+  updateChatBadge();
+  render();
+}
+
+function logout() {
+  state.page = 'overview';
+  state.activeTransferId = null;
+  state.transferDraft = null;
+  $('#bankView').classList.add('hidden');
+  $('#authView').classList.remove('hidden');
+  $('#headerRight').innerHTML = '';
+  authScreen('login');
+  $('#loginPassword').value = '';
+}
+
+function setPage(page) {
+  state.page = page;
+  if (page !== 'transferStatus') state.activeTransferId = null;
+  document.querySelectorAll('[data-page]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === page);
+  });
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const nav = e.target.closest('[data-page]');
+  if (nav) setPage(nav.dataset.page);
+  const auth = e.target.closest('[data-auth]');
+  if (auth) authScreen(auth.dataset.auth);
+});
+
+function pageHead(title, sub, actionHtml = '') {
+  return `<div class="pagehead">
+    <div>
+      <div class="eyebrow">Trust Society · Member Banking</div>
+      <h1>${title}</h1>
+      <p>${sub}</p>
+    </div>
+    ${actionHtml ? `<div class="head-actions">${actionHtml}</div>` : ''}
+  </div>`;
+}
+
+function accountCards() {
+  return state.accounts.map(a => `
+    <div class="card account-card">
+      <div class="account-type">${escapeHtml(a.name)}</div>
+      <div class="account-num">${escapeHtml(a.type)} · <span class="mono">${escapeHtml(a.number)}</span></div>
+      <div class="account-balance money">${masked(a.balance)}</div>
+      <div class="account-meta">Available: <span class="money">${masked(a.available)}</span></div>
+      <div class="account-foot">
+        <span class="chip">${escapeHtml(a.status)}</span>
+        <button class="linkbtn" data-page="activity" type="button">Activity →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function activityRows(items) {
+  if (!items.length) return `<div class="empty">No recent transactions.</div>`;
+  return items.map(t => {
+    const isIn = t.amount > 0;
+    const sym = isIn ? '↙' : t.category === 'Transfer' ? '⇄' : '↗';
+    return `<div class="activity" style="cursor:pointer" data-view-tx="${escapeHtml(t.id)}">
+      <div class="activity-icon ${isIn ? 'in' : ''}">${sym}</div>
+      <div class="activity-info">
+        <strong>${escapeHtml(t.description)}</strong>
+        <small>${fmtDate(t.date)} · ${escapeHtml(t.account)} · <span class="mono">${escapeHtml(t.id)}</span></small>
+      </div>
+      <div class="activity-amount ${isIn ? 'positive' : 'negative'} money">
+        ${isIn ? '+' : '−'}${money(Math.abs(t.amount))}
+        <div class="tiny muted" style="font-weight:600">${escapeHtml(t.status)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function flowBars() {
+  const maxVal = Math.max(...state.weeklyFlow.map(d => Math.max(d.inVal, d.outVal)), 1);
+  return `<div class="mini-bars" aria-hidden="true">${state.weeklyFlow.map(d => {
+    const hIn = Math.max(8, Math.round((d.inVal / maxVal) * 40));
+    const hOut = Math.max(6, Math.round((d.outVal / maxVal) * 40));
+    return `<div class="bar-col">
+      <div style="display:flex;gap:2px;align-items:flex-end;width:100%;height:42px;justify-content:center">
+        <div class="bar-fill gold" style="width:42%;height:${hIn}px"></div>
+        <div class="bar-fill" style="width:42%;height:${hOut}px"></div>
+      </div>
+      <span class="bar-lbl">${d.day}</span>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function overview() {
+  const totalIn = state.transactions.filter(t => t.amount > 0).reduce((s, t) => s + t.amount, 0);
+  const totalOut = state.transactions.filter(t => t.amount < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
+  const firstName = escapeHtml((state.member.name || 'Member').split(' ')[0]);
+
+  return pageHead(
+    `Good day, ${firstName}`,
+    'Live balances, cash flow, and recent activity across your relationship.',
+    `<button class="btn outline" id="hideBalance" type="button">${state.balanceVisible ? 'Hide balances' : 'Show balances'}</button>
+     <button class="btn gold" data-page="transfers" type="button">New transfer</button>`
+  ) + `
+  <div class="grid g2">
+    <div class="card balance-card">
+      <div>
+        <div class="label">Total relationship balance</div>
+        <div class="balance-big money">${masked(totalBalance())}</div>
+        <div class="sub">Across ${state.accounts.length} accounts · ${CONFIG.CURRENCY}</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn gold" data-page="transfers" type="button">⇄ Transfer</button>
+        <button class="btn" style="background:rgba(255,255,255,.16)" data-page="accounts" type="button">Accounts</button>
+      </div>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card statcard">
+        <div class="stat-top"><span>Inflows</span><span class="chip">+${state.transactions.filter(t => t.amount > 0).length}</span></div>
+        <div class="stat-value money positive">${masked(totalIn)}</div>
+        <div class="trend">Credits settled</div>
+      </div>
+      <div class="card statcard">
+        <div class="stat-top"><span>Outflows</span><span class="chip neutral">${state.transactions.filter(t => t.amount < 0).length}</span></div>
+        <div class="stat-value money">${masked(totalOut)}</div>
+        ${flowBars()}
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Quick actions</h2></div>
+    <div class="quick-grid">
+      <button class="quick" data-page="transfers" type="button"><span class="qico">⇄</span>Transfer</button>
+      <button class="quick" data-page="payments" type="button"><span class="qico">↗</span>Pay bill</button>
+      <button class="quick" data-page="deposits" type="button"><span class="qico">＋</span>Deposit</button>
+      <button class="quick" data-page="support" type="button"><span class="qico">💬</span>Live chat</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Your accounts</h2><button class="linkbtn" data-page="accounts" type="button">View all →</button></div>
+    <div class="grid g3">${accountCards()}</div>
+  </div>
+
+  <div class="section grid g2">
+    <div class="card">
+      <div class="section-head"><h2>Recent activity</h2><button class="linkbtn" data-page="activity" type="button">Full ledger →</button></div>
+      <div class="activity-list">${activityRows(state.transactions.slice(0, 5))}</div>
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>Savings goals</h2><span class="chip gold">${state.goals.length} active</span></div>
+      <div class="grid" style="gap:12px">
+        ${state.goals.length ? state.goals.map(g => {
+          const pct = Math.min(100, Math.round((g.saved / Math.max(g.target, 1)) * 100));
+          return `<div class="goal-item">
+            <div class="goal-top"><strong style="font-size:12.5px;color:var(--navy)">${escapeHtml(g.name)}</strong><span class="tiny muted">${pct}%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px" class="muted">
+              <span class="money">${masked(g.saved)} of ${masked(g.target)}</span>
+              <span>${escapeHtml(g.cadence)}</span>
+            </div>
+          </div>`;
+        }).join('') : '<div class="empty">No goals yet. Create one under Deposit &amp; save.</div>'}
+      </div>
+      <button class="btn soft small block" style="margin-top:14px" data-page="deposits" type="button">Manage goals</button>
+    </div>
+  </div>
+
+  <div class="section notice">
+    <span>ⓘ</span>
+    <div><strong>Security:</strong> Trust Society never asks for your password, payment PIN, or OTP by phone, email, or chat.</div>
+  </div>`;
+}
+
+function accountsPage() {
+  return pageHead('My accounts', 'Balances, available funds, and account numbers.') +
+  `<div class="grid g3">${accountCards()}</div>
+  <div class="section card">
+    <div class="section-head"><h2>Account schedule</h2></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Account</th><th>Type</th><th>Number</th><th>Status</th><th>Available</th><th>Ledger</th></tr></thead>
+        <tbody>
+          ${state.accounts.map(a => `<tr>
+            <td><strong>${escapeHtml(a.name)}</strong></td>
+            <td>${escapeHtml(a.type)}</td>
+            <td class="mono">${escapeHtml(a.number)}</td>
+            <td><span class="status">${escapeHtml(a.status)}</span></td>
+            <td class="money">${masked(a.available)}</td>
+            <td class="money"><strong>${masked(a.balance)}</strong></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function transferPage() {
+  const saved = state.recipients || [];
+  const draft = state.transferDraft || {};
+  return pageHead(
+    'Wire & Bank Transfer',
+    'Initiate real-time bank transfers to verified recipients. Transactions above $5,000 require review.',
+    `<button class="btn outline small" id="addRecipientBtn" type="button">＋ Save new recipient</button>`
+  ) + `
+  <div class="tx-steps">
+    <div class="tx-step active">1. Transfer details</div>
+    <div class="tx-step">2. Confirm &amp; Payment PIN</div>
+    <div class="tx-step">3. Live status &amp; receipt</div>
+  </div>
+
+  ${saved.length ? `
+    <div class="card" style="margin-bottom:16px;padding:14px 18px">
+      <div class="tiny muted" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Saved recipients — click to autofill</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${saved.map(r => `<button type="button" class="recipient-pill" data-pick-recipient="${escapeHtml(r.id)}">
+          <span>${escapeHtml(r.name)}</span>
+          <span class="tiny muted">· ${escapeHtml(r.bank)} (${escapeHtml(String(r.accountNumber).slice(-4))})</span>
+        </button>`).join('')}
+      </div>
+    </div>
+  ` : ''}
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="section-head"><h2>Transfer credentials</h2><span class="chip">Real-time ACH / Wire</span></div>
+      <form id="transferForm">
+        <div class="formgrid">
+          <div class="field full">
+            <label for="fromAccount">From account</label>
+            <select id="fromAccount" required>
+              ${state.accounts.map(a => `<option value="${a.id}" ${draft.fromAccountId === a.id ? 'selected' : ''}>${escapeHtml(a.name)} · Available ${money(a.available)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label for="bankName">Bank name</label>
+            <input id="bankName" required placeholder="e.g. JPMorgan Chase Bank" value="${escapeHtml(draft.bankName || '')}">
+          </div>
+          <div class="field">
+            <label for="receiverName">Receiver's name</label>
+            <input id="receiverName" required placeholder="Full legal / business name" value="${escapeHtml(draft.receiverName || '')}">
+          </div>
+          <div class="field">
+            <label for="routingNumber">Routing number</label>
+            <input id="routingNumber" class="mono" inputmode="numeric" pattern="\d{9}" maxlength="9" required placeholder="9-digit routing number" value="${escapeHtml(draft.routingNumber || '')}">
+            <div class="hint">Must be a 9-digit US ABA routing number</div>
+          </div>
+          <div class="field">
+            <label for="accountNumber">Account number</label>
+            <input id="accountNumber" class="mono" inputmode="numeric" minlength="6" maxlength="17" required placeholder="Recipient account number" value="${escapeHtml(draft.accountNumber || '')}">
+          </div>
+          <div class="field full">
+            <label for="transferAmount">Amount (${CONFIG.CURRENCY})</label>
+            <input id="transferAmount" type="number" min="1" step="0.01" required placeholder="0.00" value="${escapeHtml(draft.amount || '')}">
+          </div>
+          <div class="field full">
+            <label for="transferDesc">Description</label>
+            <input id="transferDesc" maxlength="120" required placeholder="Purpose of transfer (e.g. Invoice #4082)" value="${escapeHtml(draft.description || '')}">
+          </div>
+        </div>
+        <label class="tiny muted" style="display:flex;align-items:center;gap:6px;margin-bottom:14px">
+          <input type="checkbox" id="saveRecipientChk" checked> Save this recipient for future transfers
+        </label>
+        <button class="btn gold block" type="submit">Continue to payment PIN &amp; confirm →</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="section-head"><h2>Transfer policy &amp; SLA</h2></div>
+      <div class="profile-row"><span>Settlement rail</span><strong>Real-Time Transfer Network</strong></div>
+      <div class="profile-row"><span>Transfer fee</span><strong>$0.00</strong></div>
+      <div class="profile-row"><span>Instant limit</span><strong class="money">Up to $5,000.00</strong></div>
+      <div class="profile-row"><span>Review window</span><strong>1 hour (above $5,000.00)</strong></div>
+      <div class="notice warn" style="margin-top:14px">
+        <span>ⓘ</span>
+        <div><strong>Compliance Review:</strong> Any transaction above <strong>$5,000</strong> is automatically placed under <strong>Pending</strong> review and will be approved or declined within <strong>1 hour</strong>.</div>
+      </div>
+      <div class="section-head" style="margin-top:18px"><h2>Saved recipients</h2><span class="chip neutral">${saved.length}</span></div>
+      ${saved.length ? saved.map(r => `<div class="profile-row">
+        <div>
+          <strong>${escapeHtml(r.name)}</strong>
+          <div class="tiny muted">${escapeHtml(r.bank)} · Rtg <span class="mono">${escapeHtml(r.routingNumber)}</span> · Acct <span class="mono">••••${escapeHtml(String(r.accountNumber).slice(-4))}</span></div>
+        </div>
+        <button class="btn outline small" type="button" data-del-recipient="${escapeHtml(r.id)}">Remove</button>
+      </div>`).join('') : '<p class="muted small">No saved recipients yet. Add one above or check "Save this recipient" during a transfer.</p>'}
+    </div>
+  </div>`;
+}
+
+function transferStatusPage() {
+  const tx = state.transactions.find(t => t.id === state.activeTransferId);
+  if (!tx) {
+    return pageHead('Transfer status', 'Transaction not found.') +
+      `<div class="card empty">We could not locate that transfer.<br><br><button class="btn gold" data-page="transfers" type="button">Back to transfers</button></div>`;
+  }
+  const st = (tx.status || 'Pending').toLowerCase();
+  const displayStatus = st === 'completed' ? 'Approved' : tx.status;
+  const icon = st === 'pending' ? '◷' : (st === 'completed' || st === 'approved') ? '✓' : '✕';
+  const headline = st === 'pending'
+    ? 'Transfer Pending Review'
+    : (st === 'completed' || st === 'approved')
+      ? 'Transfer Approved'
+      : st === 'reversed'
+        ? 'Transfer Reversed'
+        : 'Transfer Declined';
+  const noticeClass = st === 'pending' ? 'warn' : (st === 'completed' || st === 'approved') ? 'ok' : 'err';
+  const noticeMsg = st === 'pending'
+    ? 'Your transaction above <strong>$5,000</strong> is currently <strong>under review</strong> and will be <strong>approved or declined in 1 hour</strong>. This page updates automatically in real time as operations reviews it.'
+    : (st === 'completed' || st === 'approved')
+      ? 'Your transfer has been approved and posted to the recipient bank network.'
+      : st === 'reversed'
+        ? 'This transaction has been reversed by operations. Any held or debited funds have been returned to your source account.'
+        : 'This transaction was declined by operations. Any reserved hold has been released back to your available balance.';
+
+  return pageHead(
+    'Transfer Status',
+    `Real-time status tracker for reference ${escapeHtml(tx.id)}`,
+    `<button class="btn outline" data-page="transfers" type="button">New transfer</button>`
+  ) + `
+  <div class="tx-steps">
+    <div class="tx-step done">✓ 1. Transfer details</div>
+    <div class="tx-step done">✓ 2. PIN verified</div>
+    <div class="tx-step active">3. ${escapeHtml(displayStatus)}</div>
+  </div>
+  <div class="card" style="max-width:680px;margin:0 auto">
+    <div class="status-hero">
+      <div class="status-circle ${st}">${icon}</div>
+      <h2 style="margin:0;color:var(--navy);font-size:22px">${headline}</h2>
+      <div class="balance-big money" style="color:var(--navy);margin:10px 0 4px">${money(Math.abs(tx.amount))}</div>
+      <span class="status ${st}">${escapeHtml(displayStatus)}</span>
+    </div>
+
+    <div class="notice ${noticeClass}" style="margin:0 0 16px">
+      <span>${st === 'pending' ? 'ⓘ' : icon}</span>
+      <div>${noticeMsg}</div>
+    </div>
+
+    <div class="receipt-box">
+      <div class="profile-row"><span>Reference ID</span><strong class="mono">${escapeHtml(tx.id)}</strong></div>
+      <div class="profile-row"><span>From account</span><strong>${escapeHtml(tx.account || '—')}</strong></div>
+      <div class="profile-row"><span>Bank name</span><strong>${escapeHtml(tx.bankName || 'External Bank')}</strong></div>
+      <div class="profile-row"><span>Receiver's name</span><strong>${escapeHtml(tx.receiverName || tx.toName || '—')}</strong></div>
+      <div class="profile-row"><span>Routing number</span><strong class="mono">${escapeHtml(tx.routingNumber || '—')}</strong></div>
+      <div class="profile-row"><span>Account number</span><strong class="mono">${escapeHtml(tx.accountNumber || '—')}</strong></div>
+      <div class="profile-row"><span>Description</span><strong>${escapeHtml(tx.description)}</strong></div>
+      <div class="profile-row"><span>Date</span><strong>${fmtDate(tx.date)}</strong></div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn gold" data-page="activity" type="button">View all transactions</button>
+      <button class="btn outline" data-page="overview" type="button">Return to overview</button>
+    </div>
+  </div>`;
+}
+
+function cardsPage() {
+  if (!state.cards.length) {
+    return pageHead('Cards', 'No cards provisioned yet.') + '<div class="card empty">Cards appear after account provisioning.</div>';
+  }
+  const activeCard = state.cards.find(c => c.id === state.activeCardId) || state.cards[0];
+  return pageHead('Cards & controls', 'Freeze cards and manage channel permissions.') +
+  `<div class="grid g2">
+    <div>
+      <div class="grid g2-equal">
+        ${state.cards.map(c => `
+          <div class="credit-card ${c.status === 'Frozen' ? 'frozen' : ''}" data-select-card="${c.id}" style="cursor:pointer;${c.id === activeCard.id ? 'outline:3px solid var(--gold)' : ''}">
+            <div class="cc-top"><span>TRUST SOCIETY</span><span>${escapeHtml(c.status)}</span></div>
+            <div class="cc-chip"></div>
+            <div class="cc-number mono">•••• •••• •••• ${escapeHtml(c.last4)}</div>
+            <div class="cc-bottom">
+              <div><span>Cardholder</span><strong>${escapeHtml(state.member.name)}</strong></div>
+              <div style="text-align:right"><span>Expires</span><strong>${escapeHtml(c.expiry)}</strong></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-head">
+        <h2>${escapeHtml(activeCard.name)} (•• ${escapeHtml(activeCard.last4)})</h2>
+        <span class="chip ${activeCard.status === 'Frozen' ? 'red' : ''}">${escapeHtml(activeCard.status)}</span>
+      </div>
+      <div class="profile-row"><span>Online</span><strong>${activeCard.online ? 'Enabled' : 'Disabled'}</strong></div>
+      <div class="profile-row"><span>International</span><strong>${activeCard.international ? 'Enabled' : 'Disabled'}</strong></div>
+      <div class="profile-row"><span>Daily limit</span><strong class="money">${money(activeCard.dailyLimit)}</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn ${activeCard.status === 'Frozen' ? 'gold' : 'danger'}" id="freezeCard" type="button">${activeCard.status === 'Frozen' ? 'Unfreeze' : 'Freeze'}</button>
+        <button class="btn outline" id="toggleOnline" type="button">Toggle online</button>
+        <button class="btn outline" id="toggleIntl" type="button">Toggle international</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function paymentsPage() {
+  return pageHead('Bill payments', 'Pay utilities and service bills.') +
+  `<div class="grid g2">
+    <div class="card">
+      <div class="section-head"><h2>Pay a biller</h2></div>
+      <form id="billForm">
+        <div class="field"><label for="billCategory">Category</label><select id="billCategory"><option>Electricity</option><option>Internet</option><option>Water</option><option>Cable TV</option><option>Other</option></select></div>
+        <div class="field"><label for="biller">Provider</label><input id="biller" required placeholder="e.g. Con Edison"></div>
+        <div class="field"><label for="billRef">Customer / account ref</label><input id="billRef" required placeholder="Reference"></div>
+        <div class="field"><label for="billAmount">Amount (${CONFIG.CURRENCY})</label><input id="billAmount" type="number" min="1" step="0.01" required></div>
+        <div class="field"><label for="billFrom">Pay from</label><select id="billFrom">${state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)} · ${money(a.available)}</option>`).join('')}</select></div>
+        <button class="btn gold block" type="submit">Review &amp; pay</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>Notes</h2></div>
+      <p class="muted small">Confirm provider, customer ID, and amount before authorizing. Payments post to your ledger immediately and sync with operations.</p>
+    </div>
+  </div>`;
+}
+
+function depositsPage() {
+  const combined = (getAccount('savings')?.balance || 0) + (getAccount('goal')?.balance || 0);
+  return pageHead('Deposit & save', 'Fund accounts and track savings goals.') +
+  `<div class="grid g3">
+    <div class="card">
+      <div class="activity-icon in">＋</div>
+      <h2 style="font-size:15px;color:var(--navy);margin:12px 0 6px">Quick deposit</h2>
+      <p class="muted small">Record an incoming deposit to your Trust Society account ledger.</p>
+      <button class="btn soft small" id="quickDepositBtn" type="button">Add funds</button>
+    </div>
+    <div class="card">
+      <div class="activity-icon">◎</div>
+      <h2 style="font-size:15px;color:var(--navy);margin:12px 0 6px">New goal</h2>
+      <p class="muted small">Create a target savings bucket.</p>
+      <button class="btn soft small" id="newGoalBtn" type="button">Create goal</button>
+    </div>
+    <div class="card">
+      <div class="activity-icon">↻</div>
+      <h2 style="font-size:15px;color:var(--navy);margin:12px 0 6px">Auto-save</h2>
+      <p class="muted small">Initiate a transfer into your savings goal.</p>
+      <button class="btn soft small" data-page="transfers" type="button">Schedule</button>
+    </div>
+  </div>
+  <div class="section card">
+    <div class="section-head"><h2>Combined savings</h2><span class="chip gold">Savings + Goals</span></div>
+    <div class="balance-big money" style="color:var(--navy)">${masked(combined)}</div>
+  </div>`;
+}
+
+function filteredTransactions() {
+  const q = state.search.trim().toLowerCase();
+  return state.transactions.filter(t => {
+    const matchesQuery = !q || (t.description + ' ' + t.id + ' ' + t.account + ' ' + (t.category || '') + ' ' + (t.receiverName || '') + ' ' + (t.bankName || '')).toLowerCase().includes(q);
+    const matchesKind = state.txFilter === 'all' || (state.txFilter === 'in' && t.amount > 0) || (state.txFilter === 'out' && t.amount < 0);
+    return matchesQuery && matchesKind;
+  });
+}
+
+function activityPage() {
+  const rows = filteredTransactions();
+  return pageHead('Transactions', 'Search and filter your ledger. Click any transaction for full live status.', `<button class="btn outline" id="exportCsv" type="button">Export CSV</button>`) + `
+  <div class="card">
+    <div class="searchrow">
+      <input id="txSearch" placeholder="Search description, recipient, reference, account..." value="${escapeHtml(state.search)}">
+      <select id="txType">
+        <option value="all" ${state.txFilter === 'all' ? 'selected' : ''}>All</option>
+        <option value="in" ${state.txFilter === 'in' ? 'selected' : ''}>Money in</option>
+        <option value="out" ${state.txFilter === 'out' ? 'selected' : ''}>Money out</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Description</th><th>Date</th><th>Account</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="txBody">
+          ${rows.length ? rows.map(t => `<tr style="cursor:pointer" data-view-tx="${escapeHtml(t.id)}">
+            <td><strong>${escapeHtml(t.description)}</strong><br><span class="muted tiny">${escapeHtml(t.category || 'Transfer')}${t.bankName ? ' · ' + escapeHtml(t.bankName) : ''}</span></td>
+            <td>${fmtDate(t.date)}</td>
+            <td>${escapeHtml(t.account)}</td>
+            <td class="mono">${escapeHtml(t.id)}</td>
+            <td class="${t.amount > 0 ? 'positive' : 'negative'} money"><strong>${t.amount > 0 ? '+' : '−'}${money(Math.abs(t.amount))}</strong></td>
+            <td><span class="status ${['Pending','Failed','Declined','Reversed'].includes(t.status) ? t.status.toLowerCase() : ''}">${escapeHtml(t.status === 'Completed' ? 'Approved' : t.status)}</span></td>
+          </tr>`).join('') : `<tr><td colspan="6" class="empty">No matching transactions.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function statementsPage() {
+  const months = ['December 2026', 'November 2026', 'October 2026'];
+  return pageHead('Statements', 'Download period summaries.') +
+  `<div class="card">
+    ${months.map(m => `<div class="profile-row">
+      <div><strong>${escapeHtml(m)} Statement</strong><div class="muted tiny">Consolidated · ${state.accounts.length} accounts</div></div>
+      <button class="btn outline small" data-statement="${escapeHtml(m)}" type="button">Download CSV</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function profilePage() {
+  return pageHead('Profile & security', 'Update your photo, contact details, and payment PIN.') +
+  `<div class="grid g2">
+    <div class="card">
+      <div class="section-head"><h2>Profile photo &amp; details</h2><span class="chip">Editable</span></div>
+      <div class="photo-wrap">
+        <div class="photo-preview" id="photoPreview">
+          ${state.member.photo ? `<img src="${state.member.photo}" alt="Profile">` : initials(state.member.name)}
+        </div>
+        <div class="photo-actions">
+          <label class="btn soft small" style="cursor:pointer">
+            Upload photo
+            <input type="file" id="photoInput" accept="image/*" class="hidden">
+          </label>
+          ${state.member.photo ? `<button class="btn outline small" id="removePhoto" type="button">Remove photo</button>` : ''}
+          <span class="tiny muted">JPG/PNG format recommended</span>
+        </div>
+      </div>
+      <form id="profileForm">
+        <div class="formgrid">
+          <div class="field"><label for="profileName">Full name</label><input id="profileName" value="${escapeHtml(state.member.name)}" required></div>
+          <div class="field"><label for="profileEmail">Email</label><input id="profileEmail" type="email" value="${escapeHtml(state.member.email)}" required></div>
+          <div class="field"><label for="profilePhone">Mobile</label><input id="profilePhone" value="${escapeHtml(state.member.phone)}" required></div>
+          <div class="field"><label for="profileDob">Date of birth</label><input id="profileDob" type="date" value="${escapeHtml(state.member.dob || '')}"></div>
+          <div class="field full"><label for="profileAddress">Residential address</label><input id="profileAddress" value="${escapeHtml(state.member.address || '')}" placeholder="Street, city, state"></div>
+          <div class="field"><label for="profilePin">4-digit payment PIN</label><input id="profilePin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" value="${escapeHtml(state.member.pin || '1234')}" required></div>
+        </div>
+        <button class="btn gold" type="submit">Save profile</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>Security</h2><span class="chip">Protected</span></div>
+      <div class="profile-row"><span>Member ID</span><strong class="mono">${escapeHtml(state.member.memberId)}</strong></div>
+      <div class="profile-row"><span>Membership</span><strong>${escapeHtml(state.member.tier)}</strong></div>
+      <div class="profile-row"><span>Payment PIN</span><strong class="positive">Configured (4 digits)</strong></div>
+      <div class="profile-row"><span>Active session</span><strong>This device</strong></div>
+      <button class="btn outline small" id="changePassword" style="margin-top:14px" type="button">Request password reset</button>
+    </div>
+  </div>`;
+}
+
+function getMyThread() {
+  const d = tsRead();
+  const threads = d.tickets || [];
+  let t = threads.find(x => x.email === state.member.email);
+  if (!t) {
+    t = {
+      id: tsId('TCK'),
+      member: state.member.name,
+      memberId: state.member.memberId,
+      email: state.member.email,
+      topic: 'Member support',
+      summary: '',
+      status: 'Open',
+      updated: tsNow(),
+      messages: []
+    };
+    threads.push(t);
+    d.tickets = threads;
+    tsWrite(d);
+  }
+  state.chatThreadId = t.id;
+  return t;
+}
+
+function updateChatBadge() {
+  const badge = $('#chatBadge');
+  if (!badge) return;
+  const t = getMyThread();
+  const unread = (t.messages || []).filter(m => m.from === 'admin' && !m.readByMember).length;
+  badge.textContent = String(unread);
+  badge.classList.toggle('hidden', unread === 0);
+}
+
+function supportPage() {
+  const t = getMyThread();
+  if (t.messages?.some(m => m.from === 'admin' && !m.readByMember)) {
+    t.messages.forEach(m => { if (m.from === 'admin') m.readByMember = true; });
+    const d = tsRead();
+    const idx = (d.tickets || []).findIndex(x => x.id === t.id);
+    if (idx >= 0) { d.tickets[idx] = t; tsWrite(d); }
+    updateChatBadge();
+  }
+
+  const bubbles = (t.messages || []).length
+    ? t.messages.map(m => `
+      <div class="bubble ${m.from === 'admin' ? 'admin' : 'member'}">
+        <div class="sender">${m.from === 'admin'
+          ? `<span>Trust Society Member Support</span> ${VERIFIED_BADGE_SVG}`
+          : `<span>${escapeHtml(state.member.name)}</span> ${VERIFIED_BADGE_SVG}`}</div>
+        <div>${escapeHtml(m.text)}</div>
+        <div class="meta">${new Date(m.time).toLocaleString()}</div>
+      </div>`).join('')
+    : '<div class="empty">Start a live conversation with our verified Member Care team. Replies appear here in real time.</div>';
+
+  return pageHead('Live support', 'Official verified member care channel synced in real time with operations.') +
+  `<div class="chat-shell">
+    <div class="chat-header">
+      <div class="chat-agent">
+        <div class="chat-agent-avatar">TS</div>
+        <div>
+          <strong>Trust Society Member Care ${VERIFIED_BADGE_SVG}</strong>
+          <small>Online now · Verified Official Support · ${escapeHtml(t.id)}</small>
+        </div>
+      </div>
+      <span class="chip" style="background:rgba(255,255,255,.15);color:#fff">${escapeHtml(t.status)}</span>
+    </div>
+    <div class="chat-profile-bar">
+      <div style="display:flex;align-items:center;gap:6px">
+        <strong>${escapeHtml(state.member.name)}</strong> ${VERIFIED_BADGE_SVG}
+        <span>Verified Member Support Profile · <span class="mono">${escapeHtml(state.member.memberId)}</span></span>
+      </div>
+      <span>End-to-end encrypted session</span>
+    </div>
+    <div class="chat-body" id="chatBody">${bubbles}</div>
+    <div class="chat-quick-replies">
+      <button type="button" class="chat-quick-btn" data-quick-msg="I need an update on my pending transfer.">Pending transfer status</button>
+      <button type="button" class="chat-quick-btn" data-quick-msg="Please help me verify my account limits.">Account limits</button>
+      <button type="button" class="chat-quick-btn" data-quick-msg="I need assistance with my debit card.">Card assistance</button>
+    </div>
+    <form class="chat-compose" id="chatForm">
+      <textarea id="chatMessage" required placeholder="Type your message to verified Member Care..." rows="2"></textarea>
+      <button class="btn gold" type="submit">Send</button>
+    </form>
+  </div>`;
+}
+
+const PAGES = {
+  overview, accounts: accountsPage, transfers: transferPage, transferStatus: transferStatusPage,
+  cards: cardsPage, payments: paymentsPage, deposits: depositsPage, activity: activityPage,
+  statements: statementsPage, profile: profilePage, support: supportPage
+};
+
+function render() {
+  const active = document.activeElement;
+  const activeId = active && active.id;
+  const start = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+  const end = active && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
+
+  const fn = PAGES[state.page] || overview;
+  $('#mainContent').innerHTML = fn();
+  bindPage();
+  if (state.page === 'support') {
+    const body = $('#chatBody');
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+  if (activeId && state.page !== 'transferStatus') {
+    const restored = document.getElementById(activeId);
+    if (restored) {
+      restored.focus({ preventScroll: true });
+      if (start !== null && typeof restored.setSelectionRange === 'function') {
+        try { restored.setSelectionRange(start, end); } catch (_) {}
+      }
+    }
+  }
+}
+
+function modal(title, bodyHtml, onConfirm, okLabel = 'Confirm') {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="modalback">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>${escapeHtml(title)}</h2>
+      ${bodyHtml}
+      <div class="modal-actions">
+        <button class="btn outline" id="modalCancel" type="button">Cancel</button>
+        <button class="btn gold" id="modalOk" type="button">${escapeHtml(okLabel)}</button>
+      </div>
+    </div>
+  </div>`;
+  $('#modalCancel').onclick = () => { root.innerHTML = ''; };
+  $('#modalOk').onclick = () => {
+    const result = onConfirm ? onConfirm() : true;
+    if (result !== false) root.innerHTML = '';
+  };
+}
+
+function bindPage() {
+  const hideBtn = $('#hideBalance');
+  if (hideBtn) hideBtn.onclick = () => { state.balanceVisible = !state.balanceVisible; render(); };
+
+  document.querySelectorAll('[data-view-tx]').forEach(el => {
+    el.onclick = () => {
+      state.activeTransferId = el.dataset.viewTx;
+      setPage('transferStatus');
+    };
+  });
+
+  const addRecBtn = $('#addRecipientBtn');
+  if (addRecBtn) addRecBtn.onclick = () => {
+    modal('Add verified recipient',
+      `<div class="field" style="margin-top:10px"><label>Bank name</label><input id="recBank" required placeholder="e.g. Bank of America"></div>
+       <div class="field"><label>Receiver's full name</label><input id="recName" required placeholder="Account holder name"></div>
+       <div class="field"><label>Routing number (9 digits)</label><input id="recRouting" class="mono" maxlength="9" required placeholder="021000021"></div>
+       <div class="field"><label>Account number</label><input id="recAcct" class="mono" maxlength="17" required placeholder="Account number"></div>`,
+      () => {
+        const bank = ($('#recBank').value || '').trim();
+        const name = ($('#recName').value || '').trim();
+        const routingNumber = ($('#recRouting').value || '').trim();
+        const accountNumber = ($('#recAcct').value || '').trim();
+        if (!bank || !name || !/^\d{9}$/.test(routingNumber) || accountNumber.length < 6) {
+          toast('Enter valid bank, name, 9-digit routing number, and account number.');
+          return false;
+        }
+        state.recipients = state.recipients || [];
+        state.recipients.push({ id: tsId('RCP'), bank, name, routingNumber, accountNumber });
+        persistMember();
+        toast(`Recipient "${name}" saved.`);
+        render();
+        return true;
+      },
+      'Save recipient'
+    );
+  };
+
+  document.querySelectorAll('[data-pick-recipient]').forEach(btn => {
+    btn.onclick = () => {
+      const r = (state.recipients || []).find(x => x.id === btn.dataset.pickRecipient);
+      if (!r) return;
+      if ($('#bankName')) $('#bankName').value = r.bank;
+      if ($('#receiverName')) $('#receiverName').value = r.name;
+      if ($('#routingNumber')) $('#routingNumber').value = r.routingNumber;
+      if ($('#accountNumber')) $('#accountNumber').value = r.accountNumber;
+      toast(`Selected ${r.name} (${r.bank}).`);
+    };
+  });
+
+  document.querySelectorAll('[data-del-recipient]').forEach(btn => {
+    btn.onclick = () => {
+      state.recipients = (state.recipients || []).filter(x => x.id !== btn.dataset.delRecipient);
+      persistMember();
+      toast('Recipient removed.');
+      render();
+    };
+  });
+
+  const tf = $('#transferForm');
+  if (tf) tf.onsubmit = e => {
+    e.preventDefault();
+    const from = getAccount($('#fromAccount').value);
+    const bankName = ($('#bankName').value || '').trim();
+    const receiverName = ($('#receiverName').value || '').trim();
+    const routingNumber = ($('#routingNumber').value || '').trim();
+    const accountNumber = ($('#accountNumber').value || '').trim();
+    const amt = Number($('#transferAmount').value);
+    const description = ($('#transferDesc').value || '').trim();
+    const saveRec = $('#saveRecipientChk')?.checked;
+
+    if (!from) return toast('Select a source account.');
+    if (!bankName || !receiverName) return toast('Enter bank name and receiver name.');
+    if (!/^\d{9}$/.test(routingNumber)) return toast('Routing number must be exactly 9 digits.');
+    if (accountNumber.length < 6) return toast('Enter a valid recipient account number.');
+    if (!Number.isFinite(amt) || amt <= 0) return toast('Enter a valid transfer amount.');
+    if (amt > from.available) return toast('Insufficient available balance.');
+
+    state.transferDraft = { fromAccountId: from.id, bankName, receiverName, routingNumber, accountNumber, amount: amt, description };
+    const needsReview = amt > REVIEW_THRESHOLD;
+
+    modal(
+      'Confirm Credentials & Payment PIN',
+      `<div class="receipt-box" style="margin:10px 0 14px">
+        <div class="profile-row"><span>From</span><strong>${escapeHtml(from.name)}</strong></div>
+        <div class="profile-row"><span>Bank name</span><strong>${escapeHtml(bankName)}</strong></div>
+        <div class="profile-row"><span>Receiver</span><strong>${escapeHtml(receiverName)}</strong></div>
+        <div class="profile-row"><span>Routing / Account</span><strong class="mono">${escapeHtml(routingNumber)} / ${escapeHtml(accountNumber)}</strong></div>
+        <div class="profile-row"><span>Description</span><strong>${escapeHtml(description)}</strong></div>
+        <div class="profile-row"><span>Amount</span><strong class="money">${money(amt)}</strong></div>
+      </div>
+      ${needsReview ? `<div class="notice warn" style="margin-bottom:14px"><span>ⓘ</span><div>Transactions above <strong>$5,000</strong> will be placed under review and approved or declined within <strong>1 hour</strong>.</div></div>` : ''}
+      <div class="field" style="margin-bottom:0">
+        <label for="confirmPin">Enter 4-digit Payment PIN</label>
+        <input id="confirmPin" class="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      </div>`,
+      () => {
+        const enteredPin = ($('#confirmPin')?.value || '').trim();
+        const expectedPin = String(state.member.pin || '1234');
+        if (enteredPin !== expectedPin) {
+          toast('Incorrect payment PIN. Please try again.');
+          return false;
+        }
+
+        if (saveRec) {
+          state.recipients = state.recipients || [];
+          const exists = state.recipients.some(r => r.routingNumber === routingNumber && r.accountNumber === accountNumber);
+          if (!exists) {
+            state.recipients.push({ id: tsId('RCP'), bank: bankName, name: receiverName, routingNumber, accountNumber });
+          }
+        }
+
+        const ref = tsId('TRF');
+        const status = needsReview ? 'Pending' : 'Completed';
+
+        if (!needsReview) {
+          from.balance = Number(from.balance) - amt;
+          from.available = Number(from.available) - amt;
+        } else {
+          from.available = Number(from.available) - amt;
+        }
+
+        const tx = {
+          id: ref,
+          description: description || `Transfer to ${receiverName}`,
+          category: 'Transfer',
+          account: from.name,
+          fromAccountId: from.id,
+          bankName,
+          receiverName,
+          toName: receiverName,
+          routingNumber,
+          accountNumber,
+          date: new Date().toISOString().slice(0, 10),
+          amount: -amt,
+          status,
+          kind: 'out',
+          pendingHold: needsReview
+        };
+        state.transactions.unshift(tx);
+
+        const d = tsRead();
+        d.transactions = d.transactions || [];
+        d.transactions.unshift({
+          ...tx,
+          member: state.member.name,
+          memberId: state.member.memberId,
+          email: state.member.email,
+          date: tsNow()
+        });
+        d.audit = d.audit || [];
+        d.audit.unshift({
+          id: tsId('AUD'),
+          actor: state.member.name,
+          action: needsReview ? 'Submitted transfer for review (> $5,000)' : 'Real-time transfer approved',
+          target: ref,
+          time: tsNow()
+        });
+        const m = (d.members || []).find(x => x.email === state.member.email);
+        if (m) {
+          m.accounts = state.accounts;
+          m.transactions = state.transactions;
+          m.recipients = state.recipients;
+        }
+        tsWrite(d);
+
+        state.transferDraft = null;
+        state.activeTransferId = ref;
+        toast(needsReview ? `Transfer ${ref} submitted and under review.` : `Transfer ${ref} approved.`);
+        setPage('transferStatus');
+        return true;
+      },
+      'Transfer Now'
+    );
+  };
+
+  const bf = $('#billForm');
+  if (bf) bf.onsubmit = e => {
+    e.preventDefault();
+    const acc = getAccount($('#billFrom').value);
+    const amt = Number($('#billAmount').value);
+    const provider = $('#biller').value.trim();
+    const ref = $('#billRef').value.trim();
+    const cat = $('#billCategory').value;
+    if (!acc || !Number.isFinite(amt) || amt <= 0 || amt > acc.available) return toast('Check amount and balance.');
+    modal('Confirm bill payment',
+      `<div class="notice">Pay <strong>${money(amt)}</strong> to <strong>${escapeHtml(provider)}</strong> (${escapeHtml(cat)}).</div>`,
+      () => {
+        acc.balance -= amt;
+        acc.available -= amt;
+        const id = tsId('BP');
+        state.transactions.unshift({
+          id, description: `${provider} (${ref})`, category: cat, account: acc.name,
+          date: new Date().toISOString().slice(0, 10), amount: -amt, status: 'Completed', kind: 'out'
+        });
+        persistMember();
+        const d = tsRead();
+        d.transactions = d.transactions || [];
+        d.transactions.unshift({ id, member: state.member.name, memberId: state.member.memberId, email: state.member.email, description: `${provider} (${ref})`, category: cat, date: tsNow(), amount: -amt, status: 'Completed' });
+        tsWrite(d);
+        toast('Bill payment recorded.');
+        render();
+      },
+      'Authorize'
+    );
+  };
+
+  document.querySelectorAll('[data-select-card]').forEach(el => {
+    el.onclick = () => { state.activeCardId = el.dataset.selectCard; render(); };
+  });
+  const activeCard = state.cards.find(c => c.id === state.activeCardId) || state.cards[0];
+  if (activeCard) {
+    const freezeBtn = $('#freezeCard');
+    if (freezeBtn) freezeBtn.onclick = () => {
+      activeCard.status = activeCard.status === 'Frozen' ? 'Active' : 'Frozen';
+      persistMember();
+      toast(`Card •• ${activeCard.last4} is now ${activeCard.status}.`);
+      render();
+    };
+    const onlineBtn = $('#toggleOnline');
+    if (onlineBtn) onlineBtn.onclick = () => {
+      activeCard.online = !activeCard.online;
+      persistMember();
+      toast(`Online ${activeCard.online ? 'enabled' : 'disabled'}.`);
+      render();
+    };
+    const intlBtn = $('#toggleIntl');
+    if (intlBtn) intlBtn.onclick = () => {
+      activeCard.international = !activeCard.international;
+      persistMember();
+      toast(`International ${activeCard.international ? 'enabled' : 'disabled'}.`);
+      render();
+    };
+  }
+
+  const qdBtn = $('#quickDepositBtn');
+  if (qdBtn) qdBtn.onclick = () => {
+    modal('Add funds',
+      `<div class="field" style="margin-top:12px"><label>Destination</label><select id="depAcc">${state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}</select></div>
+       <div class="field"><label>Amount (${CONFIG.CURRENCY})</label><input id="depAmt" type="number" min="1" step="0.01" value="1000"></div>`,
+      () => {
+        const acc = getAccount($('#depAcc').value);
+        const amt = Number($('#depAmt').value);
+        if (!acc || !Number.isFinite(amt) || amt <= 0) return toast('Invalid amount.');
+        acc.balance += amt;
+        acc.available += amt;
+        state.transactions.unshift({
+          id: tsId('DP'), description: 'Member deposit', category: 'Deposit', account: acc.name,
+          date: new Date().toISOString().slice(0, 10), amount: amt, status: 'Completed', kind: 'in'
+        });
+        persistMember();
+        toast(`Deposited ${money(amt)}.`);
+        render();
+      },
+      'Add funds'
+    );
+  };
+
+  const ngBtn = $('#newGoalBtn');
+  if (ngBtn) ngBtn.onclick = () => {
+    modal('Create goal',
+      `<div class="field" style="margin-top:12px"><label>Goal name</label><input id="goalName" placeholder="e.g. Home Renovation"></div>
+       <div class="field"><label>Target (${CONFIG.CURRENCY})</label><input id="goalTarget" type="number" min="100" step="100" value="10000"></div>`,
+      () => {
+        const name = ($('#goalName').value || '').trim();
+        const target = Number($('#goalTarget').value);
+        if (!name || !Number.isFinite(target) || target <= 0) return toast('Provide name and target.');
+        state.goals.push({ id: tsId('G'), name, target, saved: 0, cadence: 'Manual' });
+        persistMember();
+        toast(`Goal "${name}" created.`);
+        render();
+      },
+      'Create'
+    );
+  };
+
+  const photoInput = $('#photoInput');
+  if (photoInput) photoInput.onchange = e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2.5e6) return toast('Please use an image under 2.5 MB.');
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.member.photo = reader.result;
+      persistMember();
+      showBank();
+      toast('Profile photo updated.');
+    };
+    reader.readAsDataURL(file);
+  };
+  const removePhoto = $('#removePhoto');
+  if (removePhoto) removePhoto.onclick = () => {
+    state.member.photo = '';
+    persistMember();
+    showBank();
+    toast('Photo removed.');
+  };
+
+  const pf = $('#profileForm');
+  if (pf) pf.onsubmit = e => {
+    e.preventDefault();
+    const newPin = ($('#profilePin')?.value || '').trim();
+    if (!/^\d{4}$/.test(newPin)) return toast('Payment PIN must be exactly 4 digits.');
+    state.member.name = $('#profileName').value.trim() || state.member.name;
+    state.member.email = $('#profileEmail').value.trim() || state.member.email;
+    state.member.phone = $('#profilePhone').value.trim() || state.member.phone;
+    state.member.dob = $('#profileDob').value || '';
+    state.member.address = $('#profileAddress').value.trim() || '';
+    state.member.pin = newPin;
+    persistMember();
+    toast('Profile and payment PIN saved.');
+    showBank();
+  };
+
+  document.querySelectorAll('[data-quick-msg]').forEach(btn => {
+    btn.onclick = () => {
+      const box = $('#chatMessage');
+      if (box) { box.value = btn.dataset.quickMsg; box.focus(); }
+    };
+  });
+
+  const chatForm = $('#chatForm');
+  if (chatForm) chatForm.onsubmit = e => {
+    e.preventDefault();
+    const text = ($('#chatMessage').value || '').trim();
+    if (!text) return;
+    const t = getMyThread();
+    t.messages = t.messages || [];
+    t.messages.push({ from: 'member', name: state.member.name, text, time: tsNow(), readByMember: true });
+    t.status = 'Open';
+    t.updated = tsNow();
+    t.summary = text.slice(0, 80);
+    const d = tsRead();
+    d.tickets = d.tickets || [];
+    const idx = d.tickets.findIndex(x => x.id === t.id);
+    if (idx >= 0) d.tickets[idx] = t; else d.tickets.push(t);
+    d.audit = d.audit || [];
+    d.audit.unshift({ id: tsId('AUD'), actor: state.member.name, action: 'Sent support message', target: t.id, time: tsNow() });
+    tsWrite(d);
+    $('#chatMessage').value = '';
+    toast('Message delivered to Member Care.');
+    render();
+  };
+
+  const searchEl = $('#txSearch');
+  const typeEl = $('#txType');
+  if (searchEl) searchEl.oninput = () => { state.search = searchEl.value; render(); };
+  if (typeEl) typeEl.onchange = () => { state.txFilter = typeEl.value; render(); };
+
+  const expBtn = $('#exportCsv');
+  if (expBtn) expBtn.onclick = () => exportCsv();
+
+  document.querySelectorAll('[data-statement]').forEach(btn => {
+    btn.onclick = () => {
+      exportCsv(`trust-society-statement-${btn.dataset.statement.toLowerCase().replace(/\s+/g, '-')}.csv`);
+      toast(`Exported ${btn.dataset.statement}.`);
+    };
+  });
+
+  const cpBtn = $('#changePassword');
+  if (cpBtn) cpBtn.onclick = () => toast('Password reset request sent to your registered email.');
+}
+
+function exportCsv(filename = 'trust-society-transactions.csv') {
+  const rows = [
+    ['Reference', 'Description', 'Date', 'Account', 'Category', 'Bank', 'Recipient', 'Routing', 'Account Number', 'Amount', 'Status'],
+    ...state.transactions.map(t => [t.id, t.description, t.date, t.account, t.category, t.bankName || '', t.receiverName || '', t.routingNumber || '', t.accountNumber || '', t.amount, t.status])
+  ];
+  const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+$('#loginForm').onsubmit = e => {
+  e.preventDefault();
+  const email = $('#loginEmail').value.trim().toLowerCase();
+  const password = $('#loginPassword').value;
+  const d = tsRead();
+  const m = (d.members || []).find(x => x.email === email);
+  if (!m || !m.password || m.password !== password) {
+    return toast('Email or password is incorrect.');
+  }
+  state.member = {
+    name: m.name,
+    email: m.email,
+    phone: m.phone || '',
+    memberId: m.id,
+    tier: m.kyc === 'Verified' ? 'Verified Member' : 'Membership pending',
+    address: m.address || '',
+    dob: m.dob || '',
+    photo: m.photo || '',
+    pin: m.pin || '1234'
+  };
+  state.accounts = m.accounts || [];
+  state.transactions = m.transactions || [];
+  state.goals = m.goals || [];
+  state.cards = m.cards || [];
+  state.recipients = m.recipients || [];
+  if (state.cards.length) state.activeCardId = state.cards[0].id;
+  toast('Signed in.');
+  showBank();
+};
+
+$('#signupForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#regName').value.trim();
+  const email = $('#regEmail').value.trim().toLowerCase();
+  const phone = $('#regPhone').value.trim();
+  const pin = $('#regPin').value.trim();
+  const password = $('#regPassword').value;
+  if (!/^\d{4}$/.test(pin)) return toast('Payment PIN must be exactly 4 digits.');
+  if (password.length < 10) return toast('Password must be at least 10 characters.');
+  if (password !== $('#regConfirm').value) return toast('Passwords do not match.');
+  const d = tsRead();
+  d.members = d.members || [];
+  if (d.members.some(x => x.email === email)) return toast('An account with this email already exists.');
+
+  const id = tsId('TS');
+  const accounts = [
+    { id: 'everyday', name: 'Everyday checking', type: 'Current account', number: '0128 •••• ' + String(Math.floor(1000 + Math.random() * 9000)), balance: 0, available: 0, status: 'Active' },
+    { id: 'savings', name: 'Member savings', type: 'Savings account', number: '0128 •••• ' + String(Math.floor(1000 + Math.random() * 9000)), balance: 0, available: 0, status: 'Active' },
+    { id: 'goal', name: 'Growth & goals', type: 'Goal savings', number: '0128 •••• ' + String(Math.floor(1000 + Math.random() * 9000)), balance: 0, available: 0, status: 'Active' }
+  ];
+  const cards = [
+    { id: 'debit1', name: 'Everyday Debit', last4: accounts[0].number.slice(-4), expiry: '08/29', status: 'Active', online: true, international: false, dailyLimit: 100000 },
+    { id: 'debit2', name: 'Savings Card', last4: accounts[1].number.slice(-4), expiry: '11/28', status: 'Active', online: false, international: false, dailyLimit: 50000 }
+  ];
+  const m = {
+    id, name, email, phone, pin, password, kyc: 'Pending', status: 'Active',
+    address: '', dob: '', photo: '',
+    accounts, transactions: [], goals: [], cards, recipients: [], createdAt: tsNow()
+  };
+  d.members.push(m);
+  tsWrite(d);
+
+  state.member = { name, email, phone, memberId: id, tier: 'Membership pending', address: '', dob: '', photo: '', pin };
+  state.accounts = accounts;
+  state.transactions = [];
+  state.goals = [];
+  state.cards = cards;
+  state.recipients = [];
+  state.activeCardId = cards[0].id;
+  toast('Membership created. Welcome!');
+  showBank();
+};
+
+$('#forgotForm').onsubmit = e => {
+  e.preventDefault();
+  toast('If an account matches, recovery instructions have been sent.');
+  authScreen('login');
+};
+
+$('#brandHome').onclick = e => {
+  if (!$('#bankView').classList.contains('hidden')) {
+    e.preventDefault();
+    setPage('overview');
+  }
+};
+
+$('#fabChat').onclick = () => setPage('support');
+
+$('#appFooter').textContent = 'Trust Society · Member-first digital banking · USD';
+
+function handleLiveSync() {
+  if ($('#bankView') && !$('#bankView').classList.contains('hidden')) {
+    const before = JSON.stringify({
+      a: state.accounts,
+      t: state.transactions.map(x => [x.id, x.status]),
+      p: state.member.photo
+    });
+    syncFromStore();
+    const after = JSON.stringify({
+      a: state.accounts,
+      t: state.transactions.map(x => [x.id, x.status]),
+      p: state.member.photo
+    });
+    updateChatBadge();
+    if (before !== after && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      render();
+    }
+  }
+}
+
+window.addEventListener('storage', e => { if (e.key === TS_STORE) handleLiveSync(); });
+window.addEventListener('ts:store-updated', handleLiveSync);
+setInterval(handleLiveSync, 1500);
+</script>
+</body>
+</html>
